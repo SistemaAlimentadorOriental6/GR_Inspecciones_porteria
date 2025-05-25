@@ -1,0 +1,138 @@
+body{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.form-container{
+    width: 50%;
+    height: 100%;
+    border: 4px solid #6ba43a;
+    padding: 30px;
+    border-radius: 30px;
+    margin-top: 15px;
+    margin-bottom: 50px;
+    font-size: 18px;  
+}
+
+.inicio-sesion{
+    width: 35%;
+    height: 500px;
+    color: #6ba43a;
+}
+
+.borde-input{
+    border: 2px solid black;
+}
+
+.titulo{
+    padding: 20px;
+    text-align: center;
+}
+
+.error{
+    color: rgb(202, 39, 39);
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.link{
+    color: #6ba43a;
+    font-size: 20px;
+}
+
+#boton-enviar{
+    background-color: #6ba43a;
+    color: white;
+    border: 2px solid black;
+}
+
+
+
+.image-upload-box {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 10px;
+    border: 2px dashed black;
+    padding: 7px;
+}
+
+.image-upload-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.add-icon {
+    position: absolute;
+    font-size: 20px;
+    color: black;
+    font-weight: bold;
+    border-radius: 50%;
+    border: 2px, solid, rgb(68, 68, 68);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 10px;
+    right: 10px;
+}
+
+.card-imagen {
+    width: 32%;
+    max-width: 250px;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 10px;
+    background-color: white;
+}
+
+
+
+
+@media (max-width: 600px) {
+    .form-container{
+        width: 100%;
+    }
+
+    .inicio-sesion {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .image-upload-box {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        border: 2px dashed black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        overflow: hidden;
+        margin: auto;
+        margin-bottom: 15px;
+    }
+
+    .contenedor-imagenes {
+        flex-direction: column; 
+        align-items: center; 
+    }
+
+    .card-imagen {
+        width: 100%; 
+        max-width: 350px; 
+        margin-bottom: 15px;
+    }
+}

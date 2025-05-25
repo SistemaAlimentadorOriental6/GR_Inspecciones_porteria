@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento Inspecciones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/formulario.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logohoja.png') }}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-light menu">
+        <div class="container-fluid text-center">
+            <a class="navbar-brand" href="#">
+              <img src="{{ url_for('static', filename='img/logohoja.png') }}"
+                   alt="Logo" width="100px">
+            </a>
+
+            <h1 class="titulo-header">Seguimiento de Inspecciones</h1>
+        
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+        
+            
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% if current_user.is_authenticated %}
+
+                  <li class="nav-item">
+                    <a class="nav-link link" href="{{ url_for('main.upload_files') }}">Agregar</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link link" href="{{ url_for('main.listado') }}">Listado</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link link" href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+                  </li>
+                {% endif %}
+              </ul>
+              
+            </div>
+          </div>
+    </nav>
+

@@ -1,0 +1,50 @@
+{% include 'inc/header.html' %}
+
+
+<div class="container" style="min-height: 80vh;">
+    <h1 class="text-center mt-5 mb-4 text-dark">Listado de Registros</h1>
+
+    <div class="table-responsive shadow rounded">
+        <table class="table table-hover table-bordered mb-0 text-center align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vigilante</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Cédula</th>
+                    <th>Nombre</th>
+                    <th>Cargo</th>
+                    <th>Observaciones</th>  
+                    <th>Evidencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in listado %}
+                    <tr>
+                        <td>{{ registro.id }}</td>
+                        <td>{{ registro.vigilante.first_name }}</td>
+                        <td>{{ registro.fecha.strftime('%d/%m/%Y') }}</td>
+                        <td>{{ registro.hora }}</td>
+                        <td>{{ registro.cedula }}</td>
+                        <td>{{ registro.nombre }}</td>
+                        <td>{{ registro.cargo }}</td>
+                        <td>{{ registro.observaciones if registro.observaciones else 'N/A' }}</td>
+                        <td>
+                            {% if registro.ruta_imagen %}
+                                <img src="{{ url_for('static', filename=registro.ruta_imagen) }}" alt="Evidencia" style="width: 300px;">
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No hay registros disponibles.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}
+
