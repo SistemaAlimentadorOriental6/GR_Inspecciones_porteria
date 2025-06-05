@@ -1,11 +1,10 @@
 {% include 'inc/header.html' %}
 
-
-<div class="container" style="min-height: 80vh;">
-    <h1 class="text-center mt-5 mb-4 text-dark">Listado de Registros</h1>
+<div class="container py-4" style="min-height: 80vh;">
+    <h1 class="text-center text-dark mb-4">Listado de Registros</h1>
 
     <div class="table-responsive shadow rounded">
-        <table class="table table-hover table-bordered mb-0 text-center align-middle">
+        <table class="table table-striped table-hover table-bordered align-middle text-center">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -15,12 +14,12 @@
                     <th>Cédula</th>
                     <th>Nombre</th>
                     <th>Cargo</th>
-                    <th>Observaciones</th>  
+                    <th>Observaciones</th>
                     <th>Evidencia</th>
                 </tr>
             </thead>
             <tbody>
-                {% for registro in listado %}
+                {% for registro in listado.items %}
                     <tr>
                         <td>{{ registro.id }}</td>
                         <td>{{ registro.vigilante.first_name }}</td>
@@ -32,19 +31,48 @@
                         <td>{{ registro.observaciones if registro.observaciones else 'N/A' }}</td>
                         <td>
                             {% if registro.ruta_imagen %}
-                                <img src="{{ url_for('static', filename=registro.ruta_imagen) }}" alt="Evidencia" style="width: 300px;">
+                                <img src="{{ url_for('static', filename=registro.ruta_imagen) }}"
+                                     alt="Evidencia"
+                                     class="img-fluid rounded"
+                                     style="max-width: 100px; height: auto;">
                             {% endif %}
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="5" class="text-center text-muted">No hay registros disponibles.</td>
+                        <td colspan="9" class="text-center text-muted">No hay registros disponibles.</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
+
+    <!-- Paginación -->
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center flex-wrap">
+            {% if listado.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.listado', page=listado.prev_num) }}">Anterior</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+            {% endif %}
+
+            {% for p in range(1, listado.pages + 1) %}
+                <li class="page-item {% if p == listado.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('main.listado', page=p) }}">{{ p }}</a>
+                </li>
+            {% endfor %}
+
+            {% if listado.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('main.listado', page=listado.next_num) }}">Siguiente</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Siguiente</span></li>
+            {% endif %}
+        </ul>
+    </nav>
 </div>
 
 {% include 'inc/footer.html' %}
-

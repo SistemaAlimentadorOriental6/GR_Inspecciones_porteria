@@ -97,5 +97,7 @@ def buscar_persona():
 @main_bp.route('/listado')
 @login_required
 def listado():
-    all_registros = RegistrosSorteo.query.all()
-    return render_template('sorteo/listado.html', listado=all_registros)
+    page = request.args.get('page', 1, type=int)
+    per_page = 30
+    paginated_registros = RegistrosSorteo.query.order_by(RegistrosSorteo.id.desc()).paginate(page=page, per_page=per_page)
+    return render_template('sorteo/listado.html', listado=paginated_registros)

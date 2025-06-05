@@ -4,6 +4,7 @@ from .auth import auth_bp
 from flask_login import LoginManager
 import os
 from dotenv import load_dotenv
+from datetime import timedelta
 
 load_dotenv()
 
@@ -14,6 +15,8 @@ def create_app():
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['UPLOAD_FOLDER'] = os.path.join('static', 'evidencias')
     app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
+    
+    app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=2)
 
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
