@@ -1,138 +1,166 @@
-body{
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+/* 1. Reset y Fuentes */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 0;
 }
 
-.form-container{
-    width: 50%;
-    height: 100%;
-    border: 4px solid #6ba43a;
-    padding: 30px;
-    border-radius: 30px;
-    margin-top: 15px;
-    margin-bottom: 50px;
-    font-size: 18px;  
+/* 2. Contenedor Principal (Flexible para PC, Tablet y Celular) */
+.form-container {
+    width: 90%; /* Margen pequeño en móviles */
+    max-width: 700px; /* Ancho máximo elegante en PC */
+    margin: 30px auto;
+    background: #ffffff;
+    border: 1px solid #e0e0e0; /* Borde más sutil */
+    border-top: 5px solid #6ba43a; /* Acento en la parte superior */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
 }
 
-.inicio-sesion{
-    width: 35%;
-    height: 500px;
+/* Ajuste específico para Login */
+.inicio-sesion {
+    max-width: 450px;
+    min-height: auto; /* Evita el alto fijo de 500px que rompe el diseño en pantallas pequeñas */
     color: #6ba43a;
 }
 
-.borde-input{
-    border: 2px solid black;
-}
-
-.titulo{
-    padding: 20px;
+/* 3. Tipografía y Títulos */
+.titulo {
+    padding: 10px 0 30px 0;
     text-align: center;
-}
-
-.error{
-    color: rgb(202, 39, 39);
-    margin-bottom: 15px;
     font-weight: bold;
-    font-size: 15px;
+    color: #2d572c;
 }
 
-.link{
-    color: #6ba43a;
-    font-size: 20px;
+/* 4. Inputs y Campos de Formulario */
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: inline-block;
 }
 
-#boton-enviar{
-    background-color: #6ba43a;
-    color: white;
-    border: 2px solid black;
+.borde-input {
+    border: 1.5px solid #ced4da;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
 }
 
+.borde-input:focus {
+    border-color: #6ba43a;
+    box-shadow: 0 0 0 0.2rem rgba(107, 164, 58, 0.15);
+    outline: none;
+}
 
+/* Campos de solo lectura para que se diferencien */
+input[readonly] {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    color: #6c757d;
+}
 
+/* 5. Errores y Alertas */
+.error {
+    color: #dc3545;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* 6. Caja de Carga de Imágenes (Responsive) */
 .image-upload-box {
     position: relative;
-    width: 350px;
+    width: 100%; /* Se adapta al contenedor */
+    max-width: 400px; /* Limita el tamaño en PC */
     height: 250px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     overflow: hidden;
-    margin: auto;
-    border-radius: 10px;
-    border: 2px dashed black;
-    padding: 7px;
+    margin: 20px auto;
+    border-radius: 12px;
+    border: 2px dashed #6ba43a;
+    background-color: #fafdf8;
+    transition: background 0.3s ease;
+}
+
+.image-upload-box:hover {
+    background-color: #f0f7eb;
 }
 
 .image-upload-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 10px;
 }
 
 .add-icon {
     position: absolute;
-    font-size: 20px;
-    color: black;
-    font-weight: bold;
+    font-size: 24px;
+    color: white;
+    background-color: #6ba43a;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    border: 2px, solid, rgb(68, 68, 68);
-    width: 30px;
-    height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    bottom: 10px;
-    right: 10px;
+    bottom: 15px;
+    right: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-.card-imagen {
-    width: 32%;
-    max-width: 250px;
-    height: 220px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    padding: 10px;
-    background-color: white;
+/* 7. Botones */
+#boton-enviar {
+    background-color: #6ba43a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s;
+    width: 100%; /* Ancho completo en móvil */
 }
 
+#boton-enviar:hover {
+    background-color: #5a8b31;
+    transform: translateY(-1px);
+}
 
+/* 8. Media Queries para Tablets y Laptops */
+@media (min-width: 768px) {
+    #boton-enviar {
+        width: auto; /* Ancho normal en pantallas grandes */
+        min-width: 200px;
+    }
+    
+    .form-container {
+        padding: 50px;
+    }
+}
 
-
-@media (max-width: 600px) {
-    .form-container{
-        width: 100%;
+/* 9. Media Queries para Celulares */
+@media (max-width: 576px) {
+    .form-container {
+        width: 95%;
+        padding: 20px;
+        margin-top: 10px;
+        border-radius: 10px;
     }
 
-    .inicio-sesion {
-        width: 100%;
-        max-width: 500px;
+    .titulo {
+        font-size: 20px;
     }
 
     .image-upload-box {
-        position: relative;
-        width: 100%;
-        height: 250px;
-        border: 2px dashed black;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        overflow: hidden;
-        margin: auto;
-        margin-bottom: 15px;
-    }
-
-    .contenedor-imagenes {
-        flex-direction: column; 
-        align-items: center; 
-    }
-
-    .card-imagen {
-        width: 100%; 
-        max-width: 350px; 
-        margin-bottom: 15px;
+        height: 200px;
     }
 }

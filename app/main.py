@@ -1,11 +1,16 @@
-import pyodbc
 import os
 import uuid
-from flask import Blueprint, render_template, request, redirect, flash, url_for, current_app
-from flask_login import login_required, current_user
-from werkzeug.utils import secure_filename
 from datetime import datetime
+from urllib.parse import urlencode
+
+import pyodbc
+import requests
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
+from flask_login import current_user, login_required, login_user
+from werkzeug.utils import secure_filename
+
 from .models import db, RegistrosSorteo
+from app.models import Usuario
 
 main_bp = Blueprint('main', __name__)
 
@@ -101,3 +106,62 @@ def listado():
     per_page = 30
     paginated_registros = RegistrosSorteo.query.order_by(RegistrosSorteo.id.desc()).paginate(page=page, per_page=per_page)
     return render_template('sorteo/listado.html', listado=paginated_registros)
+
+
+
+
+
+@main_bp.route('/oidc/callback/', methods=['GET'])
+def oidc_callback():
+    code = request.args.get('code')
+    if not code:
+        flash("Falta el código de autorización OIDC.", "danger")
+        return redirect(url_for('auth.login'))
+
+    token_resp = requests.post(
+        current_app.config["OIDC_TOKEN_URL"],
+        data={
+            "grant_type": "authorization_code",
+            "code": code,
+            "redirect_uri": current_app.config["OIDC_REDIRECT_URI"],
+            "client_id": current_app.config["OIDC_CLIENT_ID"],
+            "client_secret": current_app.config["OIDC_CLIENT_SECRET"],
+        },
+        timeout=10,
+    )
+
+    if token_resp.status_code != 200:
+        current_app.logger.error(f"Error token OIDC en Flask: {token_resp.text}")
+        flash("No se pudo validar la sesión con Reporteador.", "danger")
+        return redirect(url_for('auth.login'))
+
+    access_token = token_resp.json().get("access_token")
+
+    userinfo_resp = requests.get(
+        current_app.config["OIDC_USERINFO_URL"],
+        headers={"Authorization": f"Bearer {access_token}"},
+        timeout=10,
+    )
+
+    if userinfo_resp.status_code != 200:
+        current_app.logger.error(f"Error userinfo OIDC en Flask: {userinfo_resp.text}")
+        flash("No se pudo obtener la información del usuario.", "danger")
+        return redirect(url_for('auth.login'))
+
+    userinfo = userinfo_resp.json()
+    username = userinfo.get("preferred_username") or userinfo.get("sub")
+    email = userinfo.get("email")
+
+    user = None
+    if username:
+        user = Usuario.query.filter_by(username=username).first()
+    if not user and email and hasattr(Usuario, "email"):
+        user = Usuario.query.filter_by(email=email).first()
+
+    if not user:
+        flash("Tu usuario no está habilitado en Inspecciones.", "danger")
+        return redirect(url_for('auth.login'))
+
+    login_user(user)
+    session.permanent = True
+    return redirect(url_for('main.upload_files'))

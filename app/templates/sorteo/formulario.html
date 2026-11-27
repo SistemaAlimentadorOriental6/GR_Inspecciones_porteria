@@ -10,15 +10,16 @@
                     <h3 class="text-center mt-3 mb-5">Formulario de Sorteo Portería</h3>
 
                     {% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
-      <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show text-center" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-      </div>
-    {% endfor %}
-  {% endif %}
-{% endwith %}
+                    {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show text-center"
+                        role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
 
 
                     <div id="mensaje-cedula"></div>
@@ -27,7 +28,8 @@
 
                         <div class="col-sm-12 col-md-6 col-lg-6">
                             <label for="fecha" class="form-label">Fecha</label>
-                            <input type="date" id="fecha" name="fecha" class="form-control borde-input" required readonly>
+                            <input type="date" id="fecha" name="fecha" class="form-control borde-input" required
+                                readonly>
                             <div class="error"></div>
                         </div>
 
@@ -39,39 +41,45 @@
 
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <label for="cedula" class="form-label">Cédula</label>
-                            <input type="number" id="cedula" name="cedula" class="form-control borde-input" required placeholder="Ingrese la cédula de la persona...">
+                            <input type="number" id="cedula" name="cedula" class="form-control borde-input" required
+                                placeholder="Ingrese la cédula de la persona...">
                             <div class="error"></div>
                         </div>
 
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <label for="nombre" class="form-label">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" class="form-control  borde-input" required readonly>
+                            <input type="text" id="nombre" name="nombre" class="form-control  borde-input" required
+                                readonly>
                             <div class="error"></div>
                         </div>
 
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <label for="cargo" class="form-label">Cargo</label>
-                            <input type="text" id="cargo" name="cargo" class="form-control borde-input" required readonly>
+                            <input type="text" id="cargo" name="cargo" class="form-control borde-input" required
+                                readonly>
                             <div class="error"></div>
                         </div>
 
-                        
+
 
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <label for="observaciones" class="form-label">Observaciones</label>
-                            <textarea class="form-control borde-input" name="observaciones" id="observaciones" rows="4"></textarea>
+                            <textarea class="form-control borde-input" name="observaciones" id="observaciones"
+                                rows="4"></textarea>
                         </div>
 
                         <div class="col-12 text-center mt-3">
                             <label for="imagen" class="form-label">Evidencia</label>
                             <div class="image-upload-box" onclick="document.getElementById('imagen').click()">
-                                <input type="file" id="imagen" name="imagen" accept="image/*" hidden onchange="previewFile(this)">
+                                <input type="file" id="imagen" name="imagen" accept="image/*" capture="camera" hidden
+                                    onchange="previewFile(this)">
                                 <img id="preview" class="img-fluid" style="display: none;" alt="Vista previa">
                                 <span class="add-icon">+</span>
                             </div>
-                            <button id="removeBtn" type="button" class="btn btn-danger btn-sm mt-2" style="display: none;" onclick="removeImage(event)">Quitar</button>
+                            <button id="removeBtn" type="button" class="btn btn-danger btn-sm mt-2"
+                                style="display: none;" onclick="removeImage(event)">Quitar</button>
                         </div>
-                        
+
                     </div>
                     <div class="d-flex justify-content-center">
                         <button type="submit" class="btn btn-light mt-4" id="boton-enviar">Enviar</button>
@@ -88,25 +96,25 @@
         let campos = document.querySelectorAll("input");
         let formulario = document.querySelector("form");
         let boton = document.getElementById("boton-enviar");
-    
+
         // Función para capitalizar correctamente el texto
         function capitalizar(texto) {
             return texto.split(" ")
                 .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase())
                 .join(" ");
         }
-    
+
         // Función para ordenar nombre y apellidos correctamente
         function reordenarNombreCompleto(texto) {
             const partes = texto.trim().split(/\s+/);
             if (partes.length >= 3) {
-                const apellidos = partes.slice(-2).join(" "); 
-                const nombres = partes.slice(0, -2).join(" "); 
+                const apellidos = partes.slice(-2).join(" ");
+                const nombres = partes.slice(0, -2).join(" ");
                 return `${nombres} ${apellidos}`;
             }
             return texto;
         }
-    
+
         // Función para verificar los campos y mostrar mensajes de error
         function verificarCampos() {
             let valido = true;
@@ -125,14 +133,14 @@
             });
             boton.disabled = !valido;
         }
-    
+
         const campoFecha = document.getElementById('fecha');
         const hoy = new Date();
         const yyyy = hoy.getFullYear();
         const mm = String(hoy.getMonth() + 1).padStart(2, '0');
         const dd = String(hoy.getDate()).padStart(2, '0');
         campoFecha.value = `${yyyy}-${mm}-${dd}`;
-    
+
         const campoHora = document.getElementById('hora');
         if (campoHora) {
             const hh = String(hoy.getHours()).padStart(2, '0');
@@ -140,9 +148,9 @@
             campoHora.value = `${hh}:${min}`;
             campoHora.readOnly = true;
         }
-    
+
         const cedulaInput = document.getElementById('cedula');
-    
+
         // Event listener cuando se sale del campo cédula
         cedulaInput.addEventListener('blur', function () {
             const cedula = cedulaInput.value;
@@ -154,40 +162,40 @@
                     },
                     body: `cedula=${encodeURIComponent(cedula)}`
                 })
-                .then(response => response.json())
-                .then(data => {
-                    const nombreInput = document.getElementById('nombre');
-                    const cargoInput = document.getElementById('cargo');
-                    const mensajeDiv = document.getElementById('mensaje-cedula');
-    
-                    if (data.nombre && data.cargo) {
-                        const nombreFormateado = capitalizar(reordenarNombreCompleto(data.nombre));
-                        const cargoFormateado = capitalizar(data.cargo);
-    
-                        nombreInput.value = nombreFormateado;
-                        cargoInput.value = cargoFormateado;
-    
-                        // Limpiar mensaje si existía uno anterior
-                        mensajeDiv.innerHTML = "";
-    
-                        nombreInput.dispatchEvent(new Event("input", { bubbles: true }));
-                        cargoInput.dispatchEvent(new Event("input", { bubbles: true }));
-                    } else if (data.error) {
-                        mensajeDiv.innerHTML = `
+                    .then(response => response.json())
+                    .then(data => {
+                        const nombreInput = document.getElementById('nombre');
+                        const cargoInput = document.getElementById('cargo');
+                        const mensajeDiv = document.getElementById('mensaje-cedula');
+
+                        if (data.nombre && data.cargo) {
+                            const nombreFormateado = capitalizar(reordenarNombreCompleto(data.nombre));
+                            const cargoFormateado = capitalizar(data.cargo);
+
+                            nombreInput.value = nombreFormateado;
+                            cargoInput.value = cargoFormateado;
+
+                            // Limpiar mensaje si existía uno anterior
+                            mensajeDiv.innerHTML = "";
+
+                            nombreInput.dispatchEvent(new Event("input", { bubbles: true }));
+                            cargoInput.dispatchEvent(new Event("input", { bubbles: true }));
+                        } else if (data.error) {
+                            mensajeDiv.innerHTML = `
                             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                                 ${data.error}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                             </div>`;
-                        nombreInput.value = "";
-                        cargoInput.value = "";
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
+                            nombreInput.value = "";
+                            cargoInput.value = "";
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
             }
         });
-    
+
         // Verificar cuando hay cambios en los campos
         campos.forEach(campo => {
             campo.addEventListener("input", function () {
@@ -198,7 +206,7 @@
                 verificarCampos();
             });
         });
-    
+
         // Validar al enviar el formulario
         formulario.addEventListener("submit", function (event) {
             let valido = true;
@@ -215,7 +223,7 @@
                 event.preventDefault();
             }
         });
-    
+
         verificarCampos();
     });
 
@@ -225,40 +233,39 @@
         window.previewFile = function (input) {
             const file = input.files[0];
             if (!file) return;
-    
+
             const reader = new FileReader();
             const previewImg = document.getElementById("preview");
             const removeBtn = document.getElementById("removeBtn");
             const box = input.closest(".image-upload-box");
-    
+
             reader.onload = function (e) {
                 previewImg.src = e.target.result;
                 previewImg.style.display = "block";
                 box.querySelector(".add-icon").style.display = "none";
                 removeBtn.style.display = "inline-block";
             };
-    
+
             reader.readAsDataURL(file);
         }
-    
+
         window.removeImage = function (event) {
             event.preventDefault();
             const input = document.getElementById("imagen");
             const previewImg = document.getElementById("preview");
             const removeBtn = document.getElementById("removeBtn");
             const box = input.closest(".image-upload-box");
-    
+
             input.value = "";
             previewImg.src = "";
             previewImg.style.display = "none";
             removeBtn.style.display = "none";
             box.querySelector(".add-icon").style.display = "block";
         }
-    
+
     });
 
 
 </script>
 
 {% include 'inc/footer.html' %}
-

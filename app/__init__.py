@@ -1,21 +1,24 @@
-from flask import Flask
-from .models import db, Usuario
-from .auth import auth_bp
-from flask_login import LoginManager
+from datetime import timedelta
+from pathlib import Path
 import os
 from dotenv import load_dotenv
-from datetime import timedelta
+from flask import Flask
+from flask_login import LoginManager
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
+
+from config import Config
+from .auth import auth_bp
+from .models import Usuario, db
+
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URI')
-    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config['UPLOAD_FOLDER'] = os.path.join('static', 'evidencias')
+    app.config.from_object(Config)
+
+    # Mantener o sobrescribir valores específicos si es necesario
     app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
-    
     app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=2)
 
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -31,6 +34,16 @@ def create_app():
     @login_manager.user_loader
     def load_user(user_id):
         return Usuario.query.get(int(user_id))
+
+    # Exponer la URL del portal en todas las plantillas de Flask
+    @app.context_processor
+    def inject_portal_url():
+        return {
+            'reporteador_portal_url': app.config.get(
+                'REPORTEADOR_PORTAL_URL',
+                'http://127.0.0.1:8000/aplicaciones/'
+            )
+        }
 
     # Registrar Blueprints
     app.register_blueprint(auth_bp, url_prefix='/auth')

@@ -44,6 +44,10 @@
                     <a class="nav-link link" href="{{ url_for('main.listado') }}">Listado</a>
                   </li>
                   <li class="nav-item">
+                    <a class="nav-link link" href="{{ reporteador_portal_url|default('http://127.0.0.1:8000/aplicaciones/') }}">Volvar a aplicaciones</a>
+                  </li>
+
+                  <li class="nav-item">
                     <a class="nav-link link" href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
                   </li>
                 {% endif %}
